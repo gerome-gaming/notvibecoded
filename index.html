@@ -2,16 +2,31 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>My SWF</title>
-
-    <!-- Load Ruffle from CDN -->
     <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: black;
+            overflow: hidden;
+        }
+        #ruffle {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
 </head>
 <body>
-    <h1>My SWF File</h1>
+    <div id="ruffle"></div>
 
-    <!-- Replace game.swf with your SWF filename -->
-    <embed src="dinner.swf" width="800" height="600">
-
+    <script>
+        const ruffle = window.RufflePlayer.newest();
+        const player = ruffle.createPlayer();
+        player.style.width = "100%";
+        player.style.height = "100%";
+        document.getElementById("ruffle").appendChild(player);
+        player.load("game.swf"); // change if your SWF name is different
+    </script>
 </body>
 </html>
